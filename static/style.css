@@ -1,0 +1,58 @@
+body {
+    background: #ece5dd; 
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.whatsapp-header {
+    background: #075e54; 
+    color: #fff; 
+    padding: 20px; 
+    font-size: 26px; 
+    border-radius: 14px 14px 0 0;
+}
+
+.whatsapp-chat {
+    max-width: 440px; 
+    margin: 32px auto; 
+    background: #fff; 
+    border-radius: 0 0 14px 14px; 
+    box-shadow: 0 8px 24px #aaa; 
+    padding: 28px;
+}
+
+label {
+    display: block; 
+    margin-top: 14px; 
+    font-weight: bold; 
+    color: #075e54;
+}
+
+select, input {
+    width: 100%; 
+    margin-bottom: 10px; 
+    padding: 8px; 
+    border-radius: 7px; 
+    border: 1px solid #ddd;
+}
+
+.send-btn {
+    background: #25d366; 
+    color: #fff; 
+    border: none; 
+    padding: 11px 18px; 
+    border-radius: 20px; 
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.send-btn:hover {
+    background: #128c7e;
+}
+
+.chat-bubble {
+    background: #dcf8c6; 
+    padding: 13px 19px; 
+    border-radius: 18px; 
+    margin-top: 16px; 
+    font-size: 18px;
+}

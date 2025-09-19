@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+    <title> Car Price Predictor AI</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="whatsapp-header"> Car Price Predictor AI</div>
+    <div class="whatsapp-chat">
+        <div class="intro-message">
+            <p>👋 Welcome! I can predict your car's price using advanced AI.</p>
+            <p>Please fill in the details below:</p>
+        </div>
+        
+        <form method="POST" action="/predict" id="carForm">
+            <label> Company:</label>
+            <select name="company" id="company" required>
+                <option value="">Select Company...</option>
+                {% for c in companies %}
+                <option value="{{ c }}">{{ c }}</option>
+                {% endfor %}
+            </select>
+            
+            <label> Model:</label>
+            <select name="model" id="model" required>
+                <option value="">Select Company First...</option>
+            </select>
+            
+            <label>📅 Year:</label>
+            <select name="year" required>
+                <option value="">Select Year...</option>
+                {% for y in years %}
+                <option value="{{ y }}">{{ y }}</option>
+                {% endfor %}
+            </select>
+            
+            <label> Fuel Type:</label>
+            <select name="fuel_type" required>
+                <option value="">Select Fuel Type...</option>
+                {% for f in fuel_types %}
+                <option value="{{ f }}">{{ f }}</option>
+                {% endfor %}
+            </select>
+            
+            <label> Kilometers Driven:</label>
+            <input name="kms_driven" type="number" placeholder="e.g., 45000" min="0" max="500000" required>
+            
+            <button type="submit" class="send-btn">🔮 Predict Price</button>
+        </form>
+    </div>
+    
+    <script>
+        // Dynamic model loading based on company selection
+        $('#company').change(function() {
+            var company = $(this).val();
+            if (company) {
+                $('#model').html('<option value="">Loading models...</option>');
+                $.post('/get_models', {company: company}, function(models) {
+                    $('#model').html('<option value="">Select Model...</option>');
+                    $.each(models, function(i, model) {
+                        $('#model').append($('<option>').text(model).attr('value', model));
+                    });
+                }).fail(function() {
+                    $('#model').html('<option value="">Error loading models</option>');
+                });
+            } else {
+                $('#model').html('<option value="">Select Company First...</option>');
+            }
+        });
+        
+        // Form validation
+        $('#carForm').submit(function(e) {
+            var company = $('#company').val();
+            var model = $('#model').val();
+            var year = $('select[name="year"]').val();
+            var fuel_type = $('select[name="fuel_type"]').val();
+            var kms = $('input[name="kms_driven"]').val();
+            
+            if (!company || !model || !year || !fuel_type || !kms) {
+                alert('Please fill in all fields!');
+                e.preventDefault();
+                return false;
+            }
+            
+            // Show loading state
+            $('.send-btn').text(' Predicting...').prop('disabled', true);
+        });
+    </script>
+    
+    <style>
+        .intro-message {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            color: #1976d2;
+        }
+        .intro-message p {
+            margin: 5px 0;
+        }
+    </style>
+</body>
+</html>

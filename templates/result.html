@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Price Prediction Result</title>
+</head>
+<body>
+    <div class="whatsapp-header"> Car Price Predictor AI</div>
+    <div class="whatsapp-chat">
+        <div class="prediction-result">
+            <h2> Prediction Result</h2>
+            
+            <div class="car-details">
+                <p><strong>Company:</strong> {{ company or 'Not specified' }}</p>
+                <p><strong>Model:</strong> {{ model or 'Not specified' }}</p>
+                <p><strong>Year:</strong> {{ year or 'Not specified' }}</p>
+                <p><strong>Fuel Type:</strong> {{ fuel or 'Not specified' }}</p>
+                <p><strong>Kilometers:</strong> {{ kms or 'Not specified' }}</p>
+            </div>
+            
+            <div class="chat-bubble prediction-bubble">
+                <h3> Predicted Price: {{ prediction }}</h3>
+            </div>
+            
+            <div class="actions">
+                <a href="/" class="send-btn"> Predict Another Car</a>
+            </div>
+        </div>
+    </div>
+    
+    <style>
+        .prediction-result { text-align: center; }
+        .car-details { 
+            background: #f0f0f0; 
+            padding: 15px; 
+            border-radius: 10px; 
+            margin: 15px 0; 
+            text-align: left;
+        }
+        .car-details p { margin: 5px 0; }
+        .prediction-bubble { 
+            font-size: 20px; 
+            background: #25d366; 
+            color: white; 
+            text-align: center;
+        }
+        .actions { margin-top: 20px; }
+        .send-btn { 
+            text-decoration: none; 
+            display: inline-block; 
+            margin: 10px;
+        }
+    </style>
+</body>
+</html>
